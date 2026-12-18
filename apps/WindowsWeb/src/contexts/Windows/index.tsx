@@ -1,9 +1,5 @@
 'use client';
 
-import { Box, Center, Portal } from '@chakra-ui/react';
-import { WindowContainer } from '@repo/ui/components';
-import { AnimatePresence } from 'framer-motion';
-import type { MouseEventHandler } from 'react';
 import {
 	createContext,
 	useCallback,
@@ -11,8 +7,14 @@ import {
 	useMemo,
 	useState,
 } from 'react';
+import { Box, Portal } from '@chakra-ui/react';
+import type { MouseEventHandler } from 'react';
+import { AnimatePresence } from 'framer-motion';
+
+import { WindowContainer } from '@repo/ui/components';
 
 import type { Process } from '@/components/Apps/apps';
+import { AppWindow } from '@/components/Apps/AppWindow';
 import { useWindowsReducer } from '@/contexts/Windows/useWindowsReducer';
 import { getEntries } from '@/utils/getEntries';
 
@@ -151,12 +153,16 @@ export function WindowsProvider(props: WindowsProviderProps) {
 							([process, processWindows]) =>
 								getEntries(processWindows).flatMap(([id, app]) => (
 									<WindowContainer
+										key={`${process}-${id}`}
 										icon={app.icon}
 										initialPosition={getInitialPosition(app)}
-										isFocused={focusedWindow?.id === id}
+										isFocused={
+											focusedWindow?.process === process &&
+											focusedWindow?.id === id
+										}
 										isMaximized={app.isMaximized}
 										isMinimized={app.isMinimized}
-										key={`${process}-${id}`}
+										title={app.fullName}
 										onClose={handleCloseWindow(process, id)}
 										onFocus={handleFocusWindow(process, id)}
 										onMaximize={handleToggleMaximizeWindow(
@@ -164,20 +170,11 @@ export function WindowsProvider(props: WindowsProviderProps) {
 											id
 										)}
 										onMinimize={handleMinimizeWindow(process, id)}
-										title={app.fullName}
 									>
 										{app.Window ? (
-											<app.Window />
+											<app.Window app={app} />
 										) : (
-											<Center
-												draggable={false}
-												h="full"
-												pointerEvents="none"
-												unselectable="on"
-												userSelect="none"
-											>
-												{app.icon}
-											</Center>
+											<AppWindow app={app} />
 										)}
 									</WindowContainer>
 								))
@@ -195,7 +192,6 @@ export function WindowsProvider(props: WindowsProviderProps) {
 export function useWindows() {
 	const context = useContext(WindowsContext);
 
-	// eslint-disable-next-line @typescript-eslint/no-unnecessary-condition -- context can be undefined if not used within a provider
 	if (!context) {
 		throw new Error(
 			'useWindows must be used within a `WindowsProvider`'

@@ -1,7 +1,7 @@
-import { Analytics } from '@vercel/analytics/react';
-import { SpeedInsights } from '@vercel/speed-insights/next';
 import type { Metadata } from 'next';
 import localFont from 'next/font/local';
+import { Analytics } from '@vercel/analytics/react';
+import { SpeedInsights } from '@vercel/speed-insights/next';
 
 import { Providers } from './providers';
 
@@ -29,7 +29,6 @@ export const metadata: Metadata = {
 	description: `Discover the elegance of Windows 11 in your browser! Powered by Next.js and Chakra UI, this open source project replicates the stylish design and smooth user interface of the real Windows 11. Explore familiar features and play around with the settings - all in your browser.`,
 	applicationName: 'Windows 11 Web',
 	generator: 'Next.js',
-	creator: 'https://github.com/EduardoPicolo/Windows-11-web',
 	publisher: 'Windows 11 Web',
 	keywords: [
 		'nextjs',

@@ -1,5 +1,5 @@
-import type { Reducer } from 'react';
 import { useCallback, useReducer } from 'react';
+import type { Reducer } from 'react';
 
 import { windowReducer } from '@/contexts/Windows/windowsReducer';
 
@@ -66,7 +66,8 @@ export function useWindowsReducer(props?: UseWindowsReducerProps) {
 				let newValue = value;
 
 				if (typeof value === 'function') {
-					newValue = value(state[processName][id].isMaximized);
+					const currentWindow = state[processName]?.[id];
+					newValue = value(currentWindow?.isMaximized ?? false);
 				}
 
 				dispatch({

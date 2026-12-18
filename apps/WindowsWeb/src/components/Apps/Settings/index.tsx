@@ -1,5 +1,6 @@
-"use client";
+'use client';
 
+import { useState } from 'react';
 import {
 	Box,
 	Button,
@@ -23,7 +24,6 @@ import {
 	Text,
 	useTabsContext,
 } from '@chakra-ui/react';
-import { useState } from 'react';
 import { IoSearch } from 'react-icons/io5';
 
 import { settingsItems } from '@/components/Apps/Settings/settingsItems';
@@ -47,10 +47,10 @@ export function SettingsSidebar(props: SettingsSidebarProps) {
 				<SkeletonCircle size="16" />
 				<Box>
 					<Heading fontWeight="semibold" size="sm">
-						Eduardo Pícolo
+						Windows User
 					</Heading>
 					<Text fontSize="xs" fontWeight="medium">
-						eduardonpicolo@hotmail.com
+						Local account
 					</Text>
 				</Box>
 			</HStack>
@@ -73,6 +73,7 @@ export function SettingsSidebar(props: SettingsSidebarProps) {
 				<TabList gap={1} w="full">
 					{settingsItems.map((item, index) => (
 						<Tab
+							key={item.label}
 							_selected={{
 								_before: {
 									content: '""',
@@ -93,7 +94,6 @@ export function SettingsSidebar(props: SettingsSidebarProps) {
 							fontWeight="normal"
 							iconSpacing={4}
 							justifyContent="flex-start"
-							key={item.label}
 							leftIcon={item.icon}
 							position="relative"
 						>
@@ -111,14 +111,14 @@ export function Settings() {
 
 	return (
 		<Tabs
+			isLazy
 			height="full"
 			index={activeIndex}
-			isLazy
 			lazyBehavior="unmount"
-			onChange={setIndex}
 			orientation="vertical"
 			variant="unstyled"
 			width="full"
+			onChange={setIndex}
 		>
 			<Grid gap={8} gridTemplateColumns="300px 1fr" p={4} w="full">
 				<GridItem>

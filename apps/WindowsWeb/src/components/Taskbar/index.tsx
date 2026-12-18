@@ -1,6 +1,12 @@
 'use client';
 
 import {
+	type MouseEventHandler,
+	useCallback,
+	useMemo,
+	useState,
+} from 'react';
+import {
 	Box,
 	Grid,
 	GridItem,
@@ -10,13 +16,14 @@ import {
 	useDisclosure,
 	useStyleConfig,
 } from '@chakra-ui/react';
-import { Discover, Input, TaskbarContextMenu, TaskbarIcon, ThemeImage } from '@repo/ui/components';
+
 import {
-	type MouseEventHandler,
-	useCallback,
-	useMemo,
-	useState,
-} from 'react';
+	Discover,
+	Input,
+	TaskbarContextMenu,
+	TaskbarIcon,
+	ThemeImage,
+} from '@repo/ui/components';
 
 import { StartApp } from '@/components/Apps/Start';
 import { SystemTray } from '@/components/SystemTray';
@@ -130,24 +137,31 @@ export function Taskbar(props: TaskbarProps) {
 								width="200px"
 							/>
 
-							{initialApps.map((app) => (
-								<WindowsPreview
-									key={app.processName}
-									process={app.processName}
-								>
-									<TaskbarIcon
-										app={app}
-										onClick={
-											windows[app.processName]
-												? handleShowWindow(
-														app.processName,
-														getKeys(windows[app.processName])?.[0]
-												  )
-												: handleAddWindow(app)
-										}
-									/>
-								</WindowsPreview>
-							))}
+							{initialApps.map((app) => {
+								const processWindows = windows[app.processName];
+								const firstWindowId = processWindows
+									? getKeys(processWindows)[0]
+									: undefined;
+
+								return (
+									<WindowsPreview
+										key={app.processName}
+										process={app.processName}
+									>
+										<TaskbarIcon
+											app={app}
+											onClick={
+												firstWindowId === undefined
+													? handleAddWindow(app)
+													: handleShowWindow(
+															app.processName,
+															firstWindowId
+														)
+											}
+										/>
+									</WindowsPreview>
+								);
+							})}
 
 							{runningProcesses
 								.filter(
@@ -156,18 +170,26 @@ export function Taskbar(props: TaskbarProps) {
 											(app) => app.processName === process
 										)
 								)
-								.map(([process, processWindows]) => (
-									<WindowsPreview key={process} process={process}>
-										<TaskbarIcon
-											app={getValues(processWindows)?.[0]}
-											key={process}
-											onClick={handleShowWindow(
-												process,
-												getKeys(processWindows)?.[0]
-											)}
-										/>
-									</WindowsPreview>
-								))}
+								.map(([process, processWindows]) => {
+									const firstWindow = getValues(processWindows)[0];
+									const firstWindowId = getKeys(processWindows)[0];
+
+									if (!firstWindow || firstWindowId === undefined) {
+										return null;
+									}
+
+									return (
+										<WindowsPreview key={process} process={process}>
+											<TaskbarIcon
+												app={firstWindow}
+												onClick={handleShowWindow(
+													process,
+													firstWindowId
+												)}
+											/>
+										</WindowsPreview>
+									);
+								})}
 						</HStack>
 					</HStack>
 				</GridItem>

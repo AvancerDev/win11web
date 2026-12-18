@@ -10,24 +10,16 @@
 </p>
 
 <p align="center">
-<img alt="Github Checks" src="https://flat.badgen.net/github/checks/EduardoPicolo/Windows-11-web/main"/>
-<img alt="Vercel" src="https://vercelbadge.vercel.app/api/EduardoPicolo/Windows-11-web?style=flat-square"/>
-<img alt="CI" src="https://github.com/EduardoPicolo/Windows-11-web/actions/workflows/ci.yml/badge.svg"/>
+<img alt="GitHub Checks" src="https://flat.badgen.net/github/checks/AvancerDev/win11web/main"/>
+<img alt="Vercel" src="https://vercelbadge.vercel.app/api/AvancerDev/win11web?style=flat-square"/>
+<img alt="CI" src="https://github.com/AvancerDev/win11web/actions/workflows/ci.yml/badge.svg"/>
 </p>
-
-
-
 
 Welcome to Windows 11 Web, a clone of the Windows 11 operating system built using cutting-edge web technologies, including Next.js, Chakra UI, and React TypeScript. This project brings the Windows 11 experience to your web browser, making it accessible to everyone.
 
-
 ## Overview
 
-Windows 11 Web is a Next.js project bootstrapped with ```create-next-app```. It uses the power of Next.js and Chakra UI to create a seamless and responsive user interface that closely resembles the look and feel of Windows 11.
-
-![screenshot1](/about/screenshot-1.png)
-
-![screenshot1](/about/screenshot-2.png)
+Windows 11 Web is a Next.js project bootstrapped with `create-next-app`. It uses the power of Next.js and Chakra UI to create a seamless and responsive user interface that closely resembles the look and feel of Windows 11.
 
 ## Running locally
 
@@ -42,9 +34,9 @@ Before you begin, make sure you have [Node.js](https://nodejs.org/en/download/) 
 To get started, clone this repository to your local machine:
 
 ```bash
-git clone git@github.com:EduardoPicolo/Windows-11-web.git
+git clone git@github.com:AvancerDev/win11web.git
 
-cd Windows-11-web
+cd win11web
 ```
 
 Then, install the dependencies:
@@ -69,5 +61,4 @@ pnpm dev
 
 Open [http://localhost:3000](http://localhost:3000) with your browser to see the result.
 
-
-*Disclaimer: This project is a clone for educational and demonstration purposes and is not affiliated with or endorsed by Microsoft. It is intended to showcase the capabilities of Next.js, Chakra UI, and React TypeScript in creating complex user interfaces.*
+_Disclaimer: This project is a clone for educational and demonstration purposes and is not affiliated with or endorsed by Microsoft. It is intended to showcase the capabilities of Next.js, Chakra UI, and React TypeScript in creating complex user interfaces._

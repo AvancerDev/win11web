@@ -9,7 +9,7 @@ import {
 	Portal,
 } from '@chakra-ui/react';
 import { BsNvidia } from 'react-icons/bs';
-import { FaDiscord, FaSpotify, FaSteam } from 'react-icons/fa';
+import { FaDiscord, FaSteam } from 'react-icons/fa';
 import { MdKeyboardArrowUp } from 'react-icons/md';
 
 export function AppsTray() {
@@ -58,11 +58,6 @@ export function AppsTray() {
 										aria-label="Discord"
 										colorScheme="purple"
 										icon={<Icon as={FaDiscord} boxSize={4} />}
-									/>
-									<IconButton
-										aria-label="Spotify"
-										colorScheme="green"
-										icon={<Icon as={FaSpotify} boxSize={4} />}
 									/>
 								</ButtonGroup>
 							</PopoverBody>

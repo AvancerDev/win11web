@@ -1,3 +1,4 @@
+import { useCallback } from 'react';
 import {
 	Button,
 	Card,
@@ -24,7 +25,6 @@ import {
 	useColorModeValue,
 } from '@chakra-ui/react';
 import type { MouseEventHandler } from 'react';
-import { useCallback } from 'react';
 import { IoSearch } from 'react-icons/io5';
 import { MdLockOutline } from 'react-icons/md';
 import { RiUserSettingsLine } from 'react-icons/ri';
@@ -65,9 +65,9 @@ export const StartMenu = forwardRef<StartMenuProps, 'div'>(
 
 		return (
 			<Card
+				ref={ref}
 				cursor="default"
 				height="700px"
-				ref={ref}
 				size="xl"
 				userSelect="none"
 				width="700px"
@@ -116,14 +116,14 @@ export const StartMenu = forwardRef<StartMenuProps, 'div'>(
 						>
 							{Object.values(apps).map((app) => (
 								<DesktopIcon
+									key={app.shortName}
 									app={app}
 									h="full"
 									iconSize="42px"
-									key={app.shortName}
-									onClick={handleAddWindow(app)}
-									onDoubleClick={undefined}
 									textShadow="none"
 									w="full"
+									onClick={handleAddWindow(app)}
+									onDoubleClick={undefined}
 									color="inherit"
 									/**
 									 * Remove the `className` to avoid react-selecto
@@ -164,7 +164,7 @@ export const StartMenu = forwardRef<StartMenuProps, 'div'>(
 							py={6}
 							variant="ghost"
 						>
-							Eduardo Pícolo
+							Windows User
 						</MenuButton>
 						<Portal>
 							<MenuList>
